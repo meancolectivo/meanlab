@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos artísticos — MEAN lab</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=nippo@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+/* carrusel de proyectos artísticos */
+.carr{margin-top:clamp(24px,3.4vw,40px)}
+.carr-stage{--cw:min(54vw,340px);position:relative;max-width:960px;margin:0 auto;height:var(--cw)}
+.carr-cards{position:absolute;inset:0}
+.carr-card{position:absolute;top:50%;left:50%;width:var(--cw);aspect-ratio:1;border-radius:18px;
+  overflow:hidden;background:var(--ink);cursor:pointer;box-shadow:0 20px 44px rgba(20,28,52,.16);
+  transform:translate(-50%,-50%);transition:transform .55s cubic-bezier(.22,.9,.3,1),opacity .5s,filter .5s}
+.carr-card .vis{position:absolute;inset:0}
+.carr-card .photo{width:100%;height:100%;object-fit:cover;display:block}
+.carr-card .bar{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;
+  background:linear-gradient(0deg,rgba(20,28,52,.78),transparent 70%);
+  color:var(--cream);font-family:var(--display);font-size:clamp(14px,1.5vw,17px);font-weight:500}
+.carr-card.pos-left{transform:translate(-150%,-50%) scale(.72);opacity:.5;filter:grayscale(.4);z-index:2}
+.carr-card.pos-right{transform:translate(50%,-50%) scale(.72);opacity:.5;filter:grayscale(.4);z-index:2}
+.carr-card.pos-hidden{transform:translate(-50%,-50%) scale(.5);opacity:0;pointer-events:none;z-index:1}
+.carr-card.pos-center{transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;z-index:3;cursor:default}
+.carr-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--edge);background:var(--paper);color:var(--ink);cursor:pointer;padding:0;
+  display:grid;place-items:center;z-index:4;transition:background .25s,color .25s,border-color .25s}
+.carr-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.carr-arrow:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.carr-prev{left:0}
+.carr-next{right:0}
+.carr-info{max-width:540px;margin:clamp(22px,3.4vw,38px) auto 0;text-align:center;min-height:64px}
+.carr-meta{display:block;margin-bottom:8px;font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral)}
+.carr-info h3{font-family:var(--display);font-size:clamp(16px,1.7vw,20px);margin-bottom:8px;color:var(--ink)}
+.carr-info p{margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.6}
+@media(max-width:640px){
+  .carr-stage{--cw:min(60vw,240px)}
+  .carr-arrow{width:38px;height:38px}
+  .carr-arrow svg{width:15px;height:15px}
+}
+/* bloques de proyecto */
+/* Banda gris con el índice de proyectos (igual que en Proyectos científicos) */
+.indice-banda{background:#E9E9EC;padding-top:clamp(22px,2.6vw,34px);padding-bottom:clamp(22px,2.6vw,34px)}
+.indice-titulo{font-size:clamp(20px,2vw,26px);margin-bottom:clamp(14px,1.6vw,20px)}
+.temas-indice{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(18px,2.4vw,32px)}
+.temas-indice a{display:flex;gap:12px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(20,28,52,.16);
+  font-family:var(--display);font-size:clamp(15px,1.4vw,18px);transition:color .25s}
+.temas-indice a span{font-size:12px;letter-spacing:.2em;color:var(--coral)}
+.temas-indice a:hover{color:var(--coral)}
+@media(max-width:700px){.temas-indice{grid-template-columns:1fr}}
+.proyecto{scroll-margin-top:80px}
+/* Encabezado de cada proyecto: título angosto y descripción más ancha */
+@media(min-width:901px){.proyecto .head2{grid-template-columns:.55fr 1.45fr;align-items:start}}
+.proyecto .galeria-bloque{margin-top:clamp(26px,3.4vw,44px)}
+.mas-link{display:inline-block;margin-top:clamp(18px,2.4vw,28px);font-family:var(--display);font-size:15px;transition:color .25s}
+.mas-link:hover{color:var(--coral)}
+.mas-derecha{display:block;text-align:right}
+/* Emoción, Creatividad, Conexión: tarjetas de color (azul, coral, verde) debajo de la galería */
+.pilares{margin-top:clamp(26px,3.4vw,44px);gap:clamp(12px,1.6vw,20px)}
+.pilares .mini{border:none;border-radius:20px;padding:clamp(22px,2.6vw,34px);background:var(--ink);color:var(--cream)}
+.pilares .mini:nth-child(2){background:var(--coral);color:var(--ink)}
+.pilares .mini:nth-child(3){background:var(--sage);color:var(--cream)}
+.pilares .mini h3{font-size:clamp(26px,2.8vw,36px);color:inherit;margin:0 0 clamp(12px,1.4vw,16px)}
+.pilares .mini p{color:inherit;opacity:.9;font-size:14.5px;line-height:1.6}
+/* Botón "Ver más sobre Co-incidir" */
+.btn-vermas{display:inline-flex;gap:10px;align-items:center;margin-top:clamp(18px,2.2vw,26px);padding:11px 22px;border:1.5px solid var(--ink);border-radius:999px;
+  font-family:var(--display);font-size:15px;transition:background .25s,color .25s}
+.btn-vermas:hover{background:var(--ink);color:var(--cream)}
+/* Lista de presentaciones de Co-incidir (la misma de la página Co-incidir) */
+.presentaciones{scroll-margin-top:80px}
+.pres-titulo{font-size:clamp(24px,2.6vw,32px)}
+/* Versión compacta en tres columnas: fecha, evento y lugar (lugar en coral, ciudad sin negrilla) */
+.agenda.compacta li{grid-template-columns:150px 1.1fr 1fr;padding:11px 4px;gap:clamp(12px,2vw,28px)}
+.agenda.compacta h3{font-size:clamp(15px,1.5vw,17px)}
+.agenda.compacta .lugar{margin:0;color:var(--coral);font-weight:700;font-size:14px}
+.agenda.compacta .ciudad{font-weight:400}
+.agenda.compacta .fecha{font-size:13.5px;letter-spacing:.04em;text-transform:none}
+
+@media(max-width:900px){.agenda li{grid-template-columns:1fr;gap:6px}}
+@media(max-width:900px){.tres{grid-template-columns:1fr}}
+/* galería de fotos giratoria */
+.galeria{position:relative;max-width:var(--max);margin:0 auto;aspect-ratio:16/8;border-radius:20px;
+  overflow:hidden;background:var(--ink)}
+.gal-track{position:relative;width:100%;height:100%}
+.gal-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .7s ease}
+.gal-photo.active{opacity:1}
+.gal-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;z-index:4}
+.gal-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,248,212,.4);border:none;padding:0;
+  cursor:pointer;transition:background .25s,transform .25s}
+.gal-dot.active{background:var(--cream);transform:scale(1.3)}
+.gal-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,248,212,.4);background:rgba(20,28,52,.55);color:var(--cream);cursor:pointer;
+  padding:0;display:grid;place-items:center;z-index:4;transition:background .25s,color .25s,border-color .25s}
+.gal-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.gal-arrow:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.gal-prev{left:16px}
+.gal-next{right:16px}
+.gal-caption{text-align:center;margin:14px auto 0;font-size:13px;color:var(--ink-soft);max-width:var(--max)}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" id="nav">
+    <a class="brand" href="index.html" aria-label="MEAN lab, inicio">
+      <span class="mark"></span><span class="wordm"></span></a>
+    <a class="lnk" href="index.html">Inicio</a>
+    <a class="lnk" href="laboratorio.html">Laboratorio</a>
+    <a class="lnk" href="proyectos-cientificos.html">Ciencia</a>
+    <a class="lnk" href="novedades.html">Novedades</a>
+    <a class="cta" href="proyectos-artisticos.html" aria-current="page">Arte</a>
+    <a class="ico" href="mailto:meancolectivo@gmail.com" aria-label="Escríbenos"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></a>
+    <a class="ico" href="https://www.instagram.com/lab_mean/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
+    <button class="navtoggle" id="navtoggle" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </nav>
+</header>
+<main id="top">
+
+<div class="phead">
+  <div class="fila">
+    <div>
+      <span class="kicker">Proyectos</span>
+      <h1>Proyectos<br><span class="out">artísticos</span></h1>
+    </div>
+  </div>
+</div>
+
+<section class="indice-banda">
+  <div class="wrap"><h2 class="indice-titulo">Nuestros proyectos</h2></div>
+  <nav class="wrap temas-indice" aria-label="Proyectos artísticos">
+      <a href="#coincidir"><span>01</span>Co-incidir</a>
+      <a href="#incorpodata"><span>02</span>IN/CORPO/DATA</a>
+      <a href="#otros"><span>03</span>Otros proyectos</a>
+  </nav>
+</section>
+
+<section class="proyecto" id="coincidir">
+  <div class="wrap">
+    <div class="head2 rv">
+      <div>
+        <span class="kicker">Performance</span>
+        <h2 class="big"><span class="accent">Co-incidir</span></h2>
+      </div>
+      <div>
+        <p>Co-incidir es un dispositivo experimental que explora las relaciones entre actividad cerebral, música, danza e interacción humana a través de una experiencia artística interactiva. Mediante el uso de neurotecnologías, transforma señales cerebrales en elementos musicales y movimientos corporales en contenidos visuales, creando un espacio de interacción entre artistas, público y entorno. A través de cuatro escenarios que recorren la experiencia humana desde lo individual hasta lo colectivo, el proyecto explora diversas relaciones entre neurociencia, arte y tecnología.</p>
+      </div>
+    </div>
+    <div class="tres pilares">
+      <div class="mini rv"><h3>Emoción</h3><p>Exploramos cómo la actividad cerebral se relaciona con la experiencia emocional a través de la música y el movimiento.</p></div>
+      <div class="mini rv"><h3>Creatividad</h3><p>Transformamos señales cerebrales y movimiento en elementos sonoros y visuales para explorar nuevas formas de creación artística.</p></div>
+      <div class="mini rv"><h3>Conexión</h3><p>Exploramos cómo la música, el movimiento y la actividad cerebral generan experiencias compartidas y sincronización entre personas.</p></div>
+    </div>
+    <div class="galeria-bloque">
+  <div class="galeria rv" id="galCoincidir">
+    <div class="gal-track"></div>
+    <button class="gal-arrow gal-prev" type="button" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg>
+    </button>
+    <button class="gal-arrow gal-next" type="button" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg>
+    </button>
+    <div class="gal-dots"></div>
+  </div>
+      <p class="gal-caption">Performance Co-incidir</p>
+    </div>
+  </div>
+</section>
+
+<!-- Lista de presentaciones de Co-incidir: fondo crema con enmallado -->
+<section class="cream presentaciones" style="position:relative;overflow:hidden">
+  <div class="tex tex-mesh" style="background:var(--ink);opacity:.14"></div>
+  <div class="wrap" style="position:relative">
+      <div class="rv">
+        <span class="kicker">Dónde ha estado la obra</span>
+      </div>
+      <ul class="agenda compacta rv">
+        <li><span class="fecha">Septiembre 2026</span><h3>Encuentro Javeriana de Arte y Creatividad</h3><p class="lugar">Pontificia Universidad Javeriana, <span class="ciudad">Bogotá</span></p></li>
+        <li><span class="fecha">Marzo 2026</span><h3>Semana del Cerebro 2026</h3><p class="lugar">Maloka, <span class="ciudad">Bogotá</span></p></li>
+        <li><span class="fecha">Febrero 2026</span><h3>Relanzamiento de la Cátedra Arte y Cerebro</h3><p class="lugar">Museo de Arte Miguel Urrutia, <span class="ciudad">Bogotá</span></p></li>
+        <li><span class="fecha">Noviembre 2025</span><h3>V Congreso Internacional de Psicología</h3><p class="lugar">Universidad Nacional Abierta y a Distancia (UNAD), <span class="ciudad">Cali</span></p></li>
+        <li><span class="fecha">Octubre 2025</span><h3>Programa de Activación Mental para Personas Mayores</h3><p class="lugar">Universidad Nacional de Colombia, <span class="ciudad">Bogotá</span></p></li>
+        <li><span class="fecha">Octubre 2025</span><h3>Simposio Regional de Neurología</h3><p class="lugar">Asociación Colombiana de Neurología, <span class="ciudad">Ibagué</span></p></li>
+        <li><span class="fecha">Mayo 2025</span><h3>III Simposio de Neurociencia y Artes, Neuromúsica</h3><p class="lugar">Universidad de los Andes, <span class="ciudad">Bogotá</span></p></li>
+        <li><span class="fecha">Abril 2025</span><h3>I Congreso Colombiano de Salud Cerebral</h3><p class="lugar">Pontificia Universidad Javeriana, <span class="ciudad">Bogotá</span></p></li>
+        <li><span class="fecha">Marzo 2025</span><h3>Semana del Cerebro 2025</h3><p class="lugar">Centro Cultural Bacatá, <span class="ciudad">Facatativá</span></p></li>
+        <li><span class="fecha">Noviembre 2024</span><h3>El San Juan Vive</h3><p class="lugar">Minculturas y Hospital San Juan de Dios, <span class="ciudad">Bogotá</span></p></li>
+        <li><span class="fecha">Septiembre 2024</span><h3>Festival Internacional de Percusión, Resonancias</h3><p class="lugar">Universidad Nacional de Colombia, <span class="ciudad">Bogotá</span></p></li>
+        <li><span class="fecha">Julio 2024</span><h3>Inauguración del Laboratorio STEAM</h3><p class="lugar">Universidad Nacional de Colombia, <span class="ciudad">Bogotá</span></p></li>
+        <li><span class="fecha">Marzo 2024</span><h3>Semana del Cerebro 2024</h3><p class="lugar">Pontificia Universidad Javeriana, <span class="ciudad">Bogotá</span></p></li>
+      </ul>
+  </div>
+</section>
+
+<section class="proyecto paper" id="incorpodata">
+  <div class="wrap">
+    <div class="head2 rv">
+      <div>
+        <span class="kicker">Laboratorio</span>
+        <h2 class="big">IN/CORPO/DATA</h2>
+      </div>
+      <p>IN/CORPO/DATA es un laboratorio de creación que explora el uso de señales biológicas como material para la creación artística. En el marco del proyecto se desarrolló un biosensor de bajo costo capaz de registrar en tiempo real electromiografía (EMG), electrocardiografía (ECG) y electroencefalografía (EEG). Estas señales biológicas se transformaron en arte generativo: imágenes, sonidos y formas que nacen de la actividad del cuerpo y que llevan su lectura al ámbito creativo. Los participantes del taller construyeron su propio biosensor y lo utilizaron para crear piezas interactivas. Este laboratorio fue financiado por la Línea de Arte, Ciencia y Tecnología de Idartes y Plataforma Bogotá.</p>
+    </div>
+    <div class="galeria-bloque">
+    <!-- Galería de fotos: las rutas están en GALERIAS, en el script de más abajo -->
+  <div class="galeria rv" id="galIncorpodata">
+    <div class="gal-track"></div>
+    <button class="gal-arrow gal-prev" type="button" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg>
+    </button>
+    <button class="gal-arrow gal-next" type="button" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg>
+    </button>
+    <div class="gal-dots"></div>
+  </div>
+      <p class="gal-caption">Laboratorio IN/CORPO/DATA · Planetario de Bogotá, octubre 2024</p>
+    </div>
+  </div>
+</section>
+
+<section class="proyecto cream" id="otros" style="position:relative;overflow:hidden">
+  <div class="tex tex-mesh" style="background:var(--ink);opacity:.16"></div>
+  <div class="wrap" style="position:relative">
+    <div class="rv" style="margin-bottom:clamp(10px,2vw,20px)">
+      <span class="kicker">Más creación</span>
+      <h2 class="big">Otros <span class="accent">proyectos</span></h2>
+    </div>
+    <div class="carr rv" style="margin-top:0" id="carrArt" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Proyectos artísticos">
+      <div class="carr-stage">
+        <button class="carr-arrow carr-prev" id="carrPrev" type="button" aria-label="Proyecto anterior">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg>
+        </button>
+        <div class="carr-cards" id="carrCards"></div>
+        <button class="carr-arrow carr-next" id="carrNext" type="button" aria-label="Siguiente proyecto">
+          <svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg>
+        </button>
+      </div>
+      <div class="carr-info" id="carrInfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="coin dark">
+  <div class="tex tex-terrain" style="background:var(--cream);opacity:.08;height:100%;top:0"></div>
+    <div class="fila">
+    <!-- Primera columna: texto y contacto -->
+    <div class="rv">
+      <span class="kicker">Contacto</span>
+      <h2>Contáctanos</h2>
+      <p style="font-size: 1.15rem; line-height: 1.6; font-weight: normal; margin-top: 16px; margin-bottom: 34px;">
+        Colaboramos con artistas, médicos, investigadores, profesores, estudiantes y curiosos.</p>
+      <div class="contact">
+        <a href="mailto:meancolectivo@gmail.com">meancolectivo@gmail.com</a>
+        <a href="https://www.instagram.com/lab_mean/" target="_blank" rel="noopener">@lab_mean</a>
+      </div>
+    </div>
+      <!-- Segunda columna: firma MEAN + logos institucionales -->
+    <div class="firma rv" role="group" aria-label="MEAN lab con la Pontificia Universidad Javeriana y la Universidad Nacional de Colombia">
+      <div class="firma-mean">
+        <span class="firma-logo" role="img" aria-label="MEAN lab"></span>
+        <p class="firma-lema">Medicina, Ingeniería, Artes y Neurociencia</p>
+      </div>
+      <span class="firma-sep" aria-hidden="true"></span>
+      <div class="firma-socios">
+        <img class="logo-puj" src="img/logos-colaboradores/puj-blanco.webp" alt="Pontificia Universidad Javeriana" width="708" height="630" draggable="false">
+        <img class="logo-unal" src="img/logos-colaboradores/unal-blanco.webp" alt="Universidad Nacional de Colombia" width="643" height="720" draggable="false">
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+      <div class="creditos">
+        Contenido, Equipo MEAN lab<br>
+        Diseño de imagen y recursos gráficos, Pesquisa Javeriana, Pontificia Universidad Javeriana<br>
+        Diseño web/móvil y desarrollo, Centro Ático, Pontificia Universidad Javeriana<br>
+        © 2026
+      </div>
+  </div>
+</section>
+</main>
+<script src="js/main.js"></script>
+<script>
+(function(){
+
+  /* carrusel de proyectos artísticos */
+  var ART=[
+    {id:'cinestesia',fecha:'Noviembre 2024',lugar:'Universidad de los Andes',label:'Cinestesia',img:'img/proyectos/artisticos-cinestesia.webp',
+      alt:'Performance Cinestesia con proyección de señales biológicas',
+      desc:'En el marco de un evento de neurocine en la Universidad de los Andes, este performance tradujo en vivo la percepción de escenas de cine mudo en bandas sonoras, y luego invirtió el proceso, generando arte visual a partir de las señales biológicas del público.'},
+    {id:'dancing',fecha:'Marzo 2024',lugar:'Pontificia Universidad Javeriana',label:'Dancing your brain',img:'img/proyectos/artisticos-dancing-your-brain.jpg',
+      alt:'Bailarines improvisan bajo luces verdes y moradas mientras una pantalla proyecta la detección de sus movimientos',
+      desc:'Una experiencia interactiva que transforma la actividad cerebral en música. A partir de señales de EEG se generan patrones rítmicos y melódicos que invitan a bailar e interactuar, para explorar cómo el cerebro, la música y el movimiento se sincronizan de una manera participativa y sensorial.'},
+    {id:'museo',fecha:'Marzo 2026',lugar:'Museo de Arte Miguel Urrutia',label:'Museo y cerebro',img:'img/proyectos/artisticos-museo-cerebro.webp',
+      alt:'Público en la exposición del Museo y cerebro',
+      desc:'En el marco de la Semana del Cerebro 2026, se propone una visita única al museo para explorar las relaciones entre la neurociencia y el arte. Este recorrido propone descubrir cómo la experiencia estética conecta aspectos históricos de la creación de la obra, con los procesos cerebrales que nos permiten verla, sentirla y comprenderla.'},
+    {id:'conexiones',fecha:'Marzo 2026',lugar:'Maloka',label:'Conexiones desde el Movimiento',img:'img/proyectos/artisticos-conexiones-movimiento.jpg',
+      alt:'Bailarines vestidos de blanco frente a una proyección que muestra sus esqueletos de movimiento en colores',
+      desc:'Una charla performática de neurociencia y danza, y un conversatorio para reflexionar sobre los procesos neuronales que dan origen al movimiento del cuerpo, y cómo este se convierte en nuestro medio de comunicación propia, con los demás y con el entorno.'},
+    {id:'espacios',fecha:'Agosto 2025',lugar:'AECTech Summit 2025 · Neuroarchitecture',label:'Espacios Sonoros',img:'img/proyectos/artisticos-espacios-sonoros.jpg',
+      alt:'Persona con gafas de realidad virtual sentada frente a una gran pantalla con esferas blancas',
+      desc:'La atmósfera del espacio depende de cualidades perceptuales como las formas, los materiales, las escalas, la temperatura, la luz. Las variaciones del espacio afectan la forma en que lo percibimos, sentimos y habitamos, a través de nuestros sentidos, nuestra corporalidad y nuestra cognición. En este performance, se revela un lenguaje sonoro entre la experiencia individual y el paisaje construido.'}
+  ];
+  var carrCards=document.getElementById('carrCards'),carrInfo=document.getElementById('carrInfo');
+  if(carrCards){
+    var carrIdx=0,carrEls=[];
+    ART.forEach(function(a){
+      var el=document.createElement('a');
+      el.className='carr-card';el.href='#';
+      el.innerHTML='<div class="vis"><img class="photo" src="'+a.img+'" alt="'+a.alt+'" loading="lazy"></div><div class="bar">'+a.label+'</div>';
+      el.addEventListener('click',function(ev){
+        ev.preventDefault();
+        if(el.classList.contains('pos-left'))carrPrev();
+        else if(el.classList.contains('pos-right'))carrNext();
+      });
+      carrCards.appendChild(el);carrEls.push(el);
+    });
+    function carrRender(){
+      carrEls.forEach(function(el,i){
+        el.classList.remove('pos-left','pos-center','pos-right','pos-hidden');
+        var rel=(i-carrIdx+ART.length)%ART.length;
+        if(rel===0){el.classList.add('pos-center');el.setAttribute('aria-hidden','false');el.tabIndex=0;}
+        else if(rel===1){el.classList.add('pos-right');el.setAttribute('aria-hidden','true');el.tabIndex=-1;}
+        else if(rel===ART.length-1){el.classList.add('pos-left');el.setAttribute('aria-hidden','true');el.tabIndex=-1;}
+        else{el.classList.add('pos-hidden');el.setAttribute('aria-hidden','true');el.tabIndex=-1;}
+      });
+      var a=ART[carrIdx];
+      carrInfo.innerHTML='<span class="carr-meta">'+a.fecha+' · '+a.lugar+'</span><h3>'+a.label+'</h3><p>'+a.desc+'</p>';
+    }
+    function carrPrev(){carrIdx=(carrIdx-1+ART.length)%ART.length;carrRender();}
+    function carrNext(){carrIdx=(carrIdx+1)%ART.length;carrRender();}
+    document.getElementById('carrPrev').addEventListener('click',carrPrev);
+    document.getElementById('carrNext').addEventListener('click',carrNext);
+    document.getElementById('carrArt').addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'){e.preventDefault();carrPrev();}
+      else if(e.key==='ArrowRight'){e.preventDefault();carrNext();}
+    });
+    carrRender();
+  }
+
+
+  /* galerías de fotos giratorias: una lista de fotos por cada .galeria (por su id) */
+  var GALERIAS={
+    galCoincidir:[
+      {src:'img/co-incidir/co-incidir-1.webp',alt:'Elenco de Co-incidir en el domo, bajo la proyección generada con señales cerebrales'},
+      {src:'img/co-incidir/co-incidir-2.webp',alt:'Bailarín de espaldas contemplando la proyección en el domo'},
+      {src:'img/co-incidir/co-incidir-3.webp',alt:'Bailarines en el suelo alrededor de un performer con sensor EEG'},
+      {src:'img/co-incidir/co-incidir-4.webp',alt:'Performer con sensor EEG en primer plano y bailarinas en movimiento detrás'},
+      {src:'img/co-incidir/co-incidir-5.webp',alt:'Chelista con sensor EEG tocando sola en el centro del domo'}
+    ],
+    galIncorpodata:[
+      {src:'img/incorpodata/incorpodata-1.webp',alt:'Circuito del biosensor en desarrollo, en el banco de electrónica'},
+      {src:'img/incorpodata/incorpodata-2.webp',alt:'El libro The Beautiful Brain junto a un modelo anatómico de cerebro'},
+      {src:'img/incorpodata/incorpodata-3.webp',alt:'Participantes en el taller de construcción de biosensores'},
+      {src:'img/incorpodata/incorpodata-4.webp',alt:'Diagrama de conexión dibujado a mano junto al circuito'},
+      {src:'img/incorpodata/incorpodata-5.webp',alt:'Visualización 3D de una figura generada a partir de señales biológicas'},
+      {src:'img/incorpodata/incorpodata-6.webp',alt:'Materiales de la muestra IN/CORPO/DATA sobre la mesa'},
+      {src:'img/incorpodata/incorpodata-7.webp',alt:'Señal biológica en tiempo real en la pantalla del computador'}
+    ]
+  };
+  function initGaleria(el,fotos){
+    var track=el.querySelector('.gal-track'),dots=el.querySelector('.gal-dots');
+    var idx=0,imgs=[],dotEls=[],timer=null;
+    fotos.forEach(function(g,i){
+      var img=document.createElement('img');
+      img.className='gal-photo'+(i===0?' active':'');
+      img.src=g.src;img.alt=g.alt;img.loading='lazy';
+      track.appendChild(img);imgs.push(img);
+      var dot=document.createElement('button');
+      dot.className='gal-dot'+(i===0?' active':'');
+      dot.type='button';dot.setAttribute('aria-label','Ir a la foto '+(i+1));
+      dot.addEventListener('click',function(){stop();go(i);});
+      dots.appendChild(dot);dotEls.push(dot);
+    });
+    function go(i){
+      idx=(i+fotos.length)%fotos.length;
+      imgs.forEach(function(im,j){im.classList.toggle('active',j===idx);});
+      dotEls.forEach(function(d,j){d.classList.toggle('active',j===idx);});
+    }
+    function autoplay(){if(fotos.length>1&&!timer)timer=setInterval(function(){go(idx+1);},5000);}
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    el.querySelector('.gal-prev').addEventListener('click',function(){stop();go(idx-1);});
+    el.querySelector('.gal-next').addEventListener('click',function(){stop();go(idx+1);});
+    el.addEventListener('mouseenter',stop);
+    el.addEventListener('mouseleave',autoplay);
+    autoplay();
+  }
+  Object.keys(GALERIAS).forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)initGaleria(el,GALERIAS[id]);
+  });
+
+})();
+</script>
+</body>
+</html>

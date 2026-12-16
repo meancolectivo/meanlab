@@ -1,0 +1,178 @@
+/* Estilos compartidos por todas las páginas de MEAN lab */
+:root{
+  --u-mesh:url("../img/texturas/mesh.png");
+  --u-flow:url("../img/texturas/flow.png");
+  --u-terrain:url("../img/texturas/terrain.png");
+  --u-mark:url("../img/texturas/meanlab-isotipo-menu.svg"); /* original: meanlab-isotipo.svg · anteriores: logo-mark-menu.svg, mark.png */
+  --u-word:url("../img/texturas/logo-word.svg"); /* antes: word.png */
+  --ink:#141a2e;
+  --paper:#F5F5F7;
+  --cream:#F0EAE1;
+  --terracotta:#E88C78;
+  --sage:#5C806A;
+  --coral:#E4806C;
+  --ink-soft:rgba(20,28,52,.62);
+  --edge:rgba(20,28,52,.22);
+  --cream-soft:rgba(255,248,212,.82);
+  --cream-line:rgba(255,248,212,.3);
+  --display:"Nippo","Trebuchet MS",sans-serif;
+  --body:"Trebuchet MS","Lucida Grande",sans-serif;
+  --pad:clamp(20px,5vw,72px);
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.015em;margin:0;line-height:1.06}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+/* texturas */
+.tex{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-repeat:repeat;mask-repeat:repeat;-webkit-mask-position:center;mask-position:center}
+.tex-mesh{-webkit-mask-image:var(--u-mesh);mask-image:var(--u-mesh);
+  -webkit-mask-size:460px;mask-size:460px}
+.tex-flow{-webkit-mask-image:var(--u-flow);mask-image:var(--u-flow);
+  -webkit-mask-size:cover;mask-size:cover;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.tex-terrain{-webkit-mask-image:var(--u-terrain);mask-image:var(--u-terrain);
+  -webkit-mask-size:cover;mask-size:cover;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:bottom center;mask-position:bottom center}
+/* nav */
+header{position:sticky;top:0;z-index:60;background:var(--ink);
+  border-bottom:1px solid rgba(255,248,212,.2)}
+.nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,30px);
+  padding:12px var(--pad);max-width:1440px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.mark{width:clamp(46px,4vw,60px);aspect-ratio:1160/790;background:var(--cream);
+  -webkit-mask:var(--u-mark) center/contain no-repeat;mask:var(--u-mark) center/contain no-repeat}
+.wordm{width:clamp(115px,10.5vw,155px);aspect-ratio:1262/196;background:var(--cream);
+  -webkit-mask:var(--u-word) center/contain no-repeat;mask:var(--u-word) center/contain no-repeat}
+.nav a.lnk{font-family:var(--display);font-size:clamp(15px,1.25vw,18px);color:var(--cream);
+  padding:5px 1px;border-bottom:1.5px solid transparent;transition:border-color .3s,opacity .25s}
+.nav a.lnk:hover{border-color:var(--coral)}
+.nav a.lnk[aria-current]{border-color:var(--cream)}
+.cta{font-family:var(--display);font-size:clamp(15px,1.25vw,18px);color:var(--ink);
+  background:var(--cream);border-radius:99px;padding:7px 22px;
+  transition:background .25s,color .25s,transform .25s}
+.cta:hover{background:var(--coral);color:#fff;transform:translateY(-1px)}
+.cta[aria-current]{background:var(--coral);color:#fff}
+.ico{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,248,212,.4);
+  border-radius:50%;color:var(--cream);transition:background .25s,color .25s,border-color .25s}
+.ico:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4}
+.navtoggle{display:none}
+/* piezas comunes */
+.wrap{max-width:var(--max);margin:0 auto}
+section{padding:clamp(52px,6.6vw,104px) var(--pad)}
+.kicker{font-family:var(--display);font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(20,28,52,.45);display:block;margin-bottom:16px}
+.dark .kicker{color:var(--cream-soft)}
+.out{-webkit-text-stroke:1.4px var(--ink);color:transparent}
+.dark .out{-webkit-text-stroke:1.4px var(--cream)}
+.accent{color:var(--terracotta)}
+.dark{background:var(--ink);color:var(--cream)}
+.paper{background:var(--paper)}
+.cream{background:var(--cream)}
+h2.big{font-size:clamp(28px,3.6vw,44px);max-width:24ch}
+.head2{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,60px);
+  align-items:start;margin-bottom:clamp(28px,3.6vw,50px)}
+.head2 p{margin:0;color:var(--ink-soft);font-size:15.5px}
+.dark .head2 p{color:var(--cream-soft)}
+/* encabezado de página */
+.phead{padding:clamp(40px,5vw,72px) var(--pad) clamp(40px,5vw,68px);position:relative;overflow:hidden}
+.phead .fila{position:relative;max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(24px,4vw,64px);align-items:center}
+.phead h1{font-size:clamp(38px,5.6vw,72px)}
+.phead h1 .out{display:inline-block;margin-top:.12em}
+.phead .lede{margin:0;font-size:16px}
+.dark.phead .lede{color:var(--cream-soft)}
+/* banda co-incidir + pie */
+.coin{position:relative;overflow:hidden;padding:clamp(52px,6vw,92px) var(--pad) clamp(40px,5vw,70px)}
+.coin .fila{position:relative;max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,70px);align-items:center}
+.coin h2{font-size:clamp(28px,3.8vw,46px)}
+.coin p{margin:22px 0 0;max-width:40ch;font-size:15.5px}
+.coin.dark p{color:var(--cream-soft)}
+.coin.cream p{color:var(--ink-soft)}
+.contact{display:flex;flex-direction:column}
+.contact a{font-family:var(--display);font-size:clamp(16px,1.6vw,20px);letter-spacing:.12em;
+  padding:14px 4px;border-top:1px solid currentColor;transition:padding-left .3s,color .3s}
+.contact a:last-child{border-bottom:1px solid currentColor}
+.contact a:hover{padding-left:14px;color:var(--coral)}
+.creditos{border-top:1px solid currentColor;margin-top:clamp(30px,4vw,54px);
+  padding-top:22px;text-align:center;font-size:12.5px;line-height:1.9;letter-spacing:.02em}
+.coin.dark .creditos{color:var(--cream-soft)}
+.coin.cream .creditos{color:var(--ink-soft)}
+/* Firma del pie: logo MEAN arriba (con su frase como texto), logos de las universidades abajo */
+.firma{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.2vw,26px)}
+.firma-mean{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.1vw,14px)}
+.firma-logo{display:block;width:clamp(130px,13vw,180px);aspect-ratio:1160/1017;background:var(--cream);
+  -webkit-mask:url("../img/texturas/meanlab-logotexto.svg") center/contain no-repeat;
+  mask:url("../img/texturas/meanlab-logotexto.svg") center/contain no-repeat}
+.coin .firma-mean .firma-lema{margin:0;max-width:none;font-family:var(--display);text-transform:uppercase;text-align:center;
+  font-size:clamp(11px,1vw,13.5px);letter-spacing:.2em;line-height:1.5;color:#fff}
+.firma-sep{width:min(100%,300px);height:1px;background:currentColor;opacity:.35}
+.firma-socios{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(24px,3.6vw,48px)}
+.firma-socios img{width:auto}
+.firma-socios .logo-puj{height:clamp(90px,9vw,124px)}
+.firma-socios .logo-unal{height:clamp(106px,10.5vw,146px)}
+/* Pie claro (fondo crema): logo MEAN y frase en azul oscuro; el logo azul de la Javeriana es vertical */
+.coin.cream .firma-logo{background:var(--ink)}
+.coin.cream .firma-mean .firma-lema{color:var(--ink)}
+.coin.cream .firma-socios .logo-puj{height:clamp(106px,10.5vw,146px)}
+.rv{opacity:0;transform:translateY(22px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .head2,.phead .fila,.coin .fila{grid-template-columns:1fr}
+  .nav .lnk{display:none}
+  .nav.open{flex-wrap:wrap}
+  .nav.open .lnk{display:block;width:100%;text-align:left;
+    border-top:1px solid rgba(255,248,212,.18);border-bottom:none;padding:12px 0}
+  .navtoggle{display:grid;place-items:center;width:34px;height:34px;background:transparent;
+    border:1px solid rgba(255,248,212,.4);border-radius:50%;color:var(--cream);cursor:pointer}
+  .navtoggle svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5;fill:none}
+}
+@media(max-width:640px){
+  .nav .ico{display:none}
+  .nav.open .ico{display:grid}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* video (reel) — co-incidir, incorpodata, proyectos */
+.reel-wrap{padding:0 var(--pad) clamp(46px,6vw,88px)}
+.reel{position:relative;max-width:var(--max);margin:0 auto;aspect-ratio:16/8;background:var(--ink);
+  border-radius:20px;overflow:hidden;display:grid;place-items:center}
+.reel .tex-flow{background:var(--coral);opacity:.4}
+.play svg{width:32%;height:32%;fill:currentColor;margin-left:8%}
+.play::after{content:"";position:absolute;inset:-14px;border:1px solid rgba(255,248,212,.45);
+  border-radius:50%;transition:inset .5s cubic-bezier(.2,.8,.3,1),opacity .5s}
+.play:hover{transform:scale(1.07);background:var(--coral)}
+.play:hover::after{inset:-26px;opacity:.5}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* tres columnas — index, co-incidir, incorpodata, laboratorio */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+.mini{border-top:1.5px solid var(--ink);padding-top:14px}
+.mini b{font-family:var(--display);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--coral);display:block;margin-bottom:10px}
+.mini h3{font-size:clamp(19px,2vw,24px);margin-bottom:12px}
+.mini p{margin:0;color:var(--ink-soft);font-size:15px}
+
+/* agenda — co-incidir, incorpodata */
+.agenda{list-style:none;margin:0;padding:0;border-top:1px solid var(--edge)}
+.agenda li{display:grid;grid-template-columns:120px 1.2fr auto 1.1fr;gap:clamp(14px,2.2vw,32px);
+  align-items:center;padding:16px 4px;border-bottom:1px solid var(--edge);
+  transition:padding-left .3s}
+.agenda li:hover{padding-left:14px}
+.agenda .fecha{font-family:var(--display);font-size:11.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--coral);font-weight:700}
+.agenda h3{font-size:clamp(16px,1.7vw,19px);font-weight:500}
+.agenda .ubi{font-family:var(--display);font-size:12.5px;background:rgba(20,28,52,.62);
+  color:var(--cream);border-radius:99px;padding:5px 18px;justify-self:start;white-space:nowrap}
+.agenda .desc{margin:0;font-size:14px;color:var(--coral);font-weight:700}
