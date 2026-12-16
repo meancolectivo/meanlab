@@ -1,0 +1,12 @@
+.DS_Store
+
+# Copias de respaldo de imágenes que el sitio no usa: se guardan solo en local
+img/proyectos/afectiva-neurofeedback-musical-original.png
+img/proyectos/afectiva-neurofeedback-musical.png
+img/proyectos/afectiva-neurofeedback-musical-dibujo.png
+img/proyectos/afectiva-neurofeedback-musical-esquema.svg
+img/proyectos/clinica-epilepsia-redes.png
+img/proyectos/clinica-epilepsia-redes-completa.png
+img/proyectos/clinica-movimiento-imaginacion-filtrada.jpg
+img/texturas/mesh-hd.png
+img/texturas/meanlab-isotipo-menu-grueso.svg
